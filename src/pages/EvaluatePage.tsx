@@ -1,10 +1,17 @@
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, Check, Copy } from "lucide-react";
+import { useState } from "react";
 
 interface TargetRow {
   readonly target: string;
   readonly eventLoop: string;
   readonly output: string;
   readonly status: string;
+}
+
+interface InstallOption {
+  readonly id: string;
+  readonly label: string;
+  readonly command: string;
 }
 
 const TARGET_MATRIX: readonly TargetRow[] = [
@@ -40,17 +47,23 @@ const TARGET_MATRIX: readonly TargetRow[] = [
   }
 ];
 
-const INSTALL_SNIPPET = `# macOS (Apple Silicon)
-curl -fsSL https://github.com/Helms-AI/ferro/releases/download/v0.3.0/ferro-v0.3.0-macos-arm64.tar.gz | tar -xz
-./ferro --version
-
-# Linux (x86_64)
-curl -fsSL https://github.com/Helms-AI/ferro/releases/download/v0.3.0/ferro-v0.3.0-linux-x86_64.tar.gz | tar -xz
-./ferro --version
-
-# Linux (ARM64)
-curl -fsSL https://github.com/Helms-AI/ferro/releases/download/v0.3.0/ferro-v0.3.0-linux-aarch64.tar.gz | tar -xz
-./ferro --version`;
+const INSTALL_OPTIONS: readonly InstallOption[] = [
+  {
+    id: "macos-arm64",
+    label: "macOS ARM64",
+    command: `curl -fsSL https://github.com/Helms-AI/ferro/releases/download/v0.3.0/ferro-v0.3.0-macos-arm64.tar.gz | tar -xz\n./ferro --version`
+  },
+  {
+    id: "linux-x86_64",
+    label: "Linux x86_64",
+    command: `curl -fsSL https://github.com/Helms-AI/ferro/releases/download/v0.3.0/ferro-v0.3.0-linux-x86_64.tar.gz | tar -xz\n./ferro --version`
+  },
+  {
+    id: "linux-aarch64",
+    label: "Linux ARM64",
+    command: `curl -fsSL https://github.com/Helms-AI/ferro/releases/download/v0.3.0/ferro-v0.3.0-linux-aarch64.tar.gz | tar -xz\n./ferro --version`
+  }
+];
 
 const BUILD_SNIPPET = `ferro check --json path/to/app.ferro
 ferro test path/to/app.ferro
@@ -66,6 +79,22 @@ export interface EvaluatePageProps {
 }
 
 export function EvaluatePage({ onBackHome }: EvaluatePageProps) {
+  const [selectedInstallId, setSelectedInstallId] = useState<string>("macos-arm64");
+  const [copiedInstall, setCopiedInstall] = useState(false);
+
+  const activeInstall =
+    INSTALL_OPTIONS.find((opt) => opt.id === selectedInstallId) ?? INSTALL_OPTIONS[0]!;
+
+  async function handleCopyInstall() {
+    try {
+      await navigator.clipboard.writeText(activeInstall.command);
+      setCopiedInstall(true);
+      window.setTimeout(() => setCopiedInstall(false), 1800);
+    } catch {
+      setCopiedInstall(false);
+    }
+  }
+
   return (
     <section className="band" aria-labelledby="evaluate-title">
       <div className="container">
@@ -98,12 +127,42 @@ export function EvaluatePage({ onBackHome }: EvaluatePageProps) {
 
         <div className="evaluate-grid">
           <div className="evaluate-block">
-            <h2>Install from release</h2>
+            <div className="proof-command-head">
+              <h2>Install from release</h2>
+              <button
+                type="button"
+                className="btn btn-quiet"
+                onClick={handleCopyInstall}
+              >
+                {copiedInstall ? <Check size={14} aria-hidden="true" /> : <Copy size={14} aria-hidden="true" />}
+                <span>{copiedInstall ? "Copied" : "Copy"}</span>
+              </button>
+            </div>
             <p className="spec-desc">
               Prebuilt archives are published directly on GitHub Releases for
               macOS Apple Silicon and Linux.
             </p>
-            <pre className="cli-box">{INSTALL_SNIPPET}</pre>
+            <div className="filter-bar" role="tablist" aria-label="Platform">
+              {INSTALL_OPTIONS.map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  role="tab"
+                  className="tab-btn"
+                  aria-selected={opt.id === activeInstall.id}
+                  aria-pressed={opt.id === activeInstall.id}
+                  onClick={() => {
+                    setSelectedInstallId(opt.id);
+                    setCopiedInstall(false);
+                  }}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+            <pre className="cli-box" style={{ whiteSpace: "pre-wrap", wordBreak: "break-all" }}>
+              {activeInstall.command}
+            </pre>
           </div>
 
           <div className="evaluate-block">
