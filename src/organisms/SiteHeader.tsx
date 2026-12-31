@@ -4,12 +4,16 @@ export interface SiteHeaderProps {
   readonly theme: "dark" | "light";
   readonly onToggleTheme: () => void;
   readonly onNavigateHome: (sectionId?: string) => void;
+  readonly onOpenEvaluate: () => void;
+  readonly isEvaluateActive: boolean;
 }
 
 export function SiteHeader({
   theme,
   onToggleTheme,
-  onNavigateHome
+  onNavigateHome,
+  onOpenEvaluate,
+  isEvaluateActive
 }: SiteHeaderProps) {
   return (
     <header className="site-header">
@@ -52,6 +56,16 @@ export function SiteHeader({
             }}
           >
             Projects
+          </a>
+          <a
+            href="#/evaluate"
+            aria-current={isEvaluateActive ? "page" : undefined}
+            onClick={(e) => {
+              e.preventDefault();
+              onOpenEvaluate();
+            }}
+          >
+            Evaluate
           </a>
         </nav>
         <div className="header-actions">

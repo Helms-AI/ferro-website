@@ -1,4 +1,5 @@
 import { HeroSection } from "../organisms/HeroSection";
+import { ProofSection } from "../organisms/ProofSection";
 import { StrataArchitectureExplorer } from "../organisms/StrataArchitectureExplorer";
 import { WorkflowWalkthrough } from "../organisms/WorkflowWalkthrough";
 import { FlagshipAppShowcase } from "../organisms/FlagshipAppShowcase";
@@ -7,15 +8,18 @@ import { ProjectDirectorySection } from "../organisms/ProjectDirectorySection";
 export interface HomePageProps {
   readonly onOpenProject: (slug: string) => void;
   readonly onScrollToSection: (sectionId: string) => void;
+  readonly onOpenEvaluate: () => void;
 }
 
-export function HomePage({ onOpenProject, onScrollToSection }: HomePageProps) {
+export function HomePage({ onOpenProject, onScrollToSection, onOpenEvaluate }: HomePageProps) {
   return (
     <>
       <HeroSection
         onExploreApplications={() => onScrollToSection("applications")}
         onViewArchitecture={() => onScrollToSection("architecture")}
       />
+
+      <ProofSection onOpenEvaluate={onOpenEvaluate} />
 
       <StrataArchitectureExplorer onOpenProject={onOpenProject} />
 
