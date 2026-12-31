@@ -43,7 +43,7 @@ export function ProjectDetailPage({
               />
             )}
             <div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+              <div style={{ display: "flex", alignItems: "center", gap: "var(--space-2)", flexWrap: "wrap" }}>
                 <h1 id="project-title" style={{ fontSize: "clamp(28px, 3.6vw, 42px)" }}>
                   {project.name}
                 </h1>
@@ -63,7 +63,7 @@ export function ProjectDetailPage({
         </div>
 
         <div className="detail-layout">
-          <div style={{ display: "flex", flexDirection: "column", gap: "28px", minWidth: 0 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "var(--space-5)", minWidth: 0 }}>
             <ScreenshotGallery
               screenshots={project.screenshots}
               fallbackArtwork={project.artworkSrc}

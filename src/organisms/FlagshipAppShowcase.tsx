@@ -64,7 +64,7 @@ export function FlagshipAppShowcase({
                         style={{
                           display: "flex",
                           alignItems: "center",
-                          gap: "10px",
+                          gap: "var(--space-2)",
                           flexWrap: "wrap"
                         }}
                       >

@@ -1,5 +1,6 @@
 import { HeroSection } from "../organisms/HeroSection";
 import { StrataArchitectureExplorer } from "../organisms/StrataArchitectureExplorer";
+import { WorkflowWalkthrough } from "../organisms/WorkflowWalkthrough";
 import { FlagshipAppShowcase } from "../organisms/FlagshipAppShowcase";
 import { ProjectDirectorySection } from "../organisms/ProjectDirectorySection";
 
@@ -18,6 +19,8 @@ export function HomePage({ onOpenProject, onScrollToSection }: HomePageProps) {
 
       <StrataArchitectureExplorer onOpenProject={onOpenProject} />
 
+      <WorkflowWalkthrough onOpenProject={onOpenProject} />
+
       <section className="band" aria-labelledby="runtime-story-heading">
         <div className="container editorial-split">
           <div className="editorial-copy">
@@ -30,7 +33,7 @@ export function HomePage({ onOpenProject, onScrollToSection }: HomePageProps) {
               macOS, Linux, Windows, or WASM shells via plugger.lock and
               zero-vtable traits.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "8px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", paddingTop: "var(--space-2)" }}>
               <button
                 type="button"
                 className="btn btn-quiet"
@@ -85,7 +88,7 @@ export function HomePage({ onOpenProject, onScrollToSection }: HomePageProps) {
               handles deterministic JSON-RPC framing, and Memories supplies
               concise, secret-free context across tools.
             </p>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "10px", paddingTop: "8px" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "var(--space-2)", paddingTop: "var(--space-2)" }}>
               <button
                 type="button"
                 className="btn btn-quiet"

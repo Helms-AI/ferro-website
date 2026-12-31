@@ -68,8 +68,8 @@ export const FERRO_PROJECTS: readonly ProjectSpec[] = [
     screenshots: [
       {
         src: "/media/screenshots/designer-studio.png",
-        alt: "Ferro Designer design system studio workspace showing live tokens and components",
-        caption: "Design System Studio with live OKLCH tokens, components, and guardrails.",
+        alt: "Live capture of Ferro Designer macOS app showing the Ferro Web v1.1.0 design system synced over CLI and MCP",
+        caption: "Live Ferro Designer running Ferro Web v1.1.0 with real-time MCP hot-reload.",
         theme: "dark"
       },
       {
@@ -336,7 +336,7 @@ export const FERRO_PROJECTS: readonly ProjectSpec[] = [
     ],
     cliExample: "ferrodisk-mcp --list-tools",
     iconSrc: "/media/icons/ferro-disk.png",
-    artworkSrc: "/media/artwork/editorial-compiler-runtime.jpg",
+    artworkSrc: "/media/artwork/editorial-ferro-disk.jpg",
     screenshots: [],
     connections: [
       {

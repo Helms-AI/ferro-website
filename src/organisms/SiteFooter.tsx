@@ -7,7 +7,7 @@ export function SiteFooter() {
             Ferro
           </strong>
           <span className="footer-meta">
-            Design tokens managed with Ferro Designer (ferro-web v0.1.0)
+            Design tokens synced from Ferro Designer (ferro-web v1.1.0, lock 4657eabde46f22ec)
           </span>
         </div>
         <div className="footer-links">

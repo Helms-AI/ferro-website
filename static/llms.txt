@@ -1,0 +1,46 @@
+# Ferro Web v1.1.0
+
+> Design System lock: `4657eabde46f22ec` · Default mode: `dark` · Density: `default`
+
+## Files
+- `tokens.dtcg-2025.json`: W3C DTCG 2025.10 tokens (including composite shadow, border, typography, transition).
+- `DESIGN_AGENT.md`: Guardrails, voice/microcopy rules, iconography, and component contracts.
+
+## Core Semantic Tokens
+- `color.canvas`: dark `#0d1016` / light `#f5f7fb`
+- `color.surface`: dark `#131822` / light `#ffffff`
+- `color.elevated`: dark `#19202c` / light `#edf1f7`
+- `color.border`: dark `#272e3f` / light `#e2e8f0`
+- `color.text.primary`: dark `#f2f5fa` / light `#0d1320`
+- `color.text.secondary`: dark `#a2afc4` / light `#3c4b66`
+- `color.accent`: dark `#dc2626` / light `#b91c1c`
+- `color.border.subtle`: dark `#242d3d` / light `#d5dce7`
+- `color.border.strong`: dark `#374359` / light `#adb9cb`
+- `color.accent.text`: dark `#f87171` / light `#991b1b`
+- `color.deep`: dark `#07090e` / light `#ffffff`
+- `color.text.tertiary`: dark `#7c8aa3` / light `#5a6982`
+- `color.accent.hover`: dark `#ef4444` / light `#991b1b`
+- `color.on.accent`: dark `#ffffff` / light `#ffffff`
+- `color.signal.amber`: dark `#f59e0b` / light `#b45309`
+- `color.signal.cobalt`: dark `#60a5fa` / light `#1d4ed8`
+
+## Non-Negotiable Guardrails
+- Max badges per row: 2
+- Single solid primary CTA per surface: true
+- Min desktop hit target: 24px (touch: 44px)
+- Min WCAG contrast: 4.5:1 · Min APCA body: Lc 60
+- Iconography: 1.5px stroke, round cap, grid 12/16/20/24px
+- Reduced motion strategy: opacity-fade (max 120ms)
+
+## Component Contracts
+- `Button` (atom) → `UiButton`
+- `Input` (atom) → `FormField`
+- `Badge` (atom) → `UiBadge`
+- `MetricCard` (molecule) → `SplitMetricStripFrame`
+- `NavBar` (organism) → `SiteHeader`
+- `HeroStage` (organism) → `UiBadge`
+- `StrataDiagram` (organism) → `GenericCard`
+- `AppShowcase` (organism) → `GenericCard`
+- `DirectoryCard` (molecule) → `SiteHeader`
+- `StatusTag` (atom) → `UiBadge`
+- `ThemeSwitch` (atom) → `UiToggle`

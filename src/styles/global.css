@@ -193,7 +193,7 @@ img {
 .status-tag {
   display: inline-flex;
   align-items: center;
-  padding: 2px 8px;
+  padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-xs);
   font-size: 12px;
   font-weight: 500;
@@ -275,9 +275,17 @@ img {
 .hero-visual {
   position: relative;
   min-width: 0;
-  border: var(--line-w) solid var(--border-subtle);
-  background: var(--bg-deep);
+  background: transparent;
   overflow: hidden;
+  -webkit-mask-image: radial-gradient(ellipse 92% 90% at 58% 50%, #000 66%, transparent 100%);
+  mask-image: radial-gradient(ellipse 92% 90% at 58% 50%, #000 66%, transparent 100%);
+}
+
+html[data-theme="light"] .hero-visual {
+  -webkit-mask-image: none;
+  mask-image: none;
+  border: var(--line-w) solid var(--border-subtle);
+  background: var(--palette-steel-950);
 }
 
 .hero-visual img {
@@ -341,7 +349,7 @@ img {
 .stratum-meta {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: var(--space-1);
 }
 
 .stratum-name {
@@ -368,7 +376,7 @@ img {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: 7px 12px;
+  padding: var(--space-2) var(--space-3);
   border: var(--line-w) solid var(--border-subtle);
   border-radius: var(--radius-xs);
   background: var(--bg-canvas);
@@ -395,7 +403,7 @@ img {
 }
 
 .node-btn.is-dimmed {
-  opacity: 0.42;
+  opacity: 0.68;
 }
 
 .strata-detail {
@@ -454,6 +462,33 @@ img {
   font-size: 12.5px;
   color: var(--text-tertiary);
   margin-right: var(--space-2);
+}
+
+/* Workflow Walkthrough */
+.workflow-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 6fr);
+  gap: var(--space-5);
+  align-items: center;
+  padding: var(--space-5);
+  border: var(--line-w) solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.workflow-copy {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.workflow-copy h3 {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.workflow-copy p {
+  color: var(--text-secondary);
+  max-width: 52ch;
 }
 
 /* Flagship 5-App Showcase — Fixed Un-Alternating 8/4 Template */
@@ -528,8 +563,9 @@ img {
 .gallery-frame img {
   width: 100%;
   aspect-ratio: 16 / 10;
-  object-fit: cover;
-  object-position: top center;
+  object-fit: contain;
+  object-position: center;
+  background: var(--bg-deep);
 }
 
 .gallery-controls {
@@ -551,7 +587,7 @@ img {
 }
 
 .tab-btn {
-  padding: 4px 10px;
+  padding: var(--space-1) var(--space-3);
   border: var(--line-w) solid var(--border-subtle);
   border-radius: var(--radius-xs);
   background: transparent;
@@ -636,7 +672,7 @@ img {
 .cli-box {
   font-family: var(--font-mono);
   font-size: 12px;
-  padding: 8px 10px;
+  padding: var(--space-2) var(--space-3);
   background: var(--bg-deep);
   border: var(--line-w) solid var(--border-subtle);
   color: var(--text-primary);
@@ -791,6 +827,7 @@ img {
 @media (max-width: 980px) {
   .hero-grid,
   .strata-shell,
+  .workflow-panel,
   .flagship-body,
   .editorial-split,
   .detail-layout {

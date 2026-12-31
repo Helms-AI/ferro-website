@@ -1,81 +1,66 @@
-/* Generated baseline for ferro-web — replaced by live Ferro Designer MCP export in Step B1/C */
+/* Web semantic aliases layered cleanly over Ferro Designer MCP export (./tokens.css).
+ * Zero hardcoded hex colors or font families — edit ferro-web via Ferro Designer MCP and re-export.
+ */
+
 :root {
-  --font-display: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sans: "Geist", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-
-  --radius-xs: 2px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --space-9: 96px;
-
   --container-max: 1240px;
   --line-w: 1px;
   --touch-min: 40px;
-  --ds-version: "0.1.0";
+  --space-9: 96px;
 }
 
 html[data-theme="dark"] {
-  --bg-canvas: #0d1016;
-  --bg-deep: #07090e;
-  --bg-surface: #131822;
-  --bg-elevated: #19202c;
-  --border-subtle: #242d3d;
-  --border-strong: #374359;
-  --text-primary: #f2f5fa;
-  --text-secondary: #a2afc4;
-  --text-tertiary: #7c8aa3;
-  --accent: #dc2626;
-  --accent-hover: #ef4444;
-  --accent-text: #f87171;
-  --on-accent: #ffffff;
-  --signal-amber: #f59e0b;
-  --signal-cobalt: #60a5fa;
+  --bg-canvas: var(--color-canvas);
+  --bg-deep: var(--color-deep);
+  --bg-surface: var(--color-surface);
+  --bg-elevated: var(--color-elevated);
+  --border-subtle: var(--color-border-subtle);
+  --border-strong: var(--color-border-strong);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-tertiary: var(--color-text-tertiary);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-text: var(--color-accent-text);
+  --on-accent: var(--color-on-accent);
+  --signal-amber: var(--color-signal-amber);
+  --signal-cobalt: var(--color-signal-cobalt);
   --grid-line: rgba(162, 175, 196, 0.06);
   --surface-overlay: rgba(13, 16, 22, 0.88);
-  --focus-ring: #dc2626;
+  --focus-ring: var(--color-accent);
   --status-active-bg: rgba(34, 197, 94, 0.12);
-  --status-active-fg: #86efac;
+  --status-active-fg: var(--color-status-active-fg);
   --status-preview-bg: rgba(245, 158, 11, 0.12);
-  --status-preview-fg: #fcd34d;
+  --status-preview-fg: var(--color-status-preview-fg);
   --status-planned-bg: rgba(148, 163, 184, 0.14);
-  --status-planned-fg: #cbd5e1;
+  --status-planned-fg: var(--color-status-planned-fg);
   color-scheme: dark;
 }
 
 html[data-theme="light"] {
-  --bg-canvas: #f5f7fb;
-  --bg-deep: #ffffff;
-  --bg-surface: #ffffff;
-  --bg-elevated: #edf1f7;
-  --border-subtle: #d5dce7;
-  --border-strong: #adb9cb;
-  --text-primary: #0d1320;
-  --text-secondary: #3c4b66;
-  --text-tertiary: #5a6982;
-  --accent: #b91c1c;
-  --accent-hover: #991b1b;
-  --accent-text: #991b1b;
-  --on-accent: #ffffff;
-  --signal-amber: #b45309;
-  --signal-cobalt: #1d4ed8;
+  --bg-canvas: var(--color-canvas);
+  --bg-deep: var(--color-deep);
+  --bg-surface: var(--color-surface);
+  --bg-elevated: var(--color-elevated);
+  --border-subtle: var(--color-border-subtle);
+  --border-strong: var(--color-border-strong);
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-tertiary: var(--color-text-tertiary);
+  --accent: var(--color-accent);
+  --accent-hover: var(--color-accent-hover);
+  --accent-text: var(--color-accent-text);
+  --on-accent: var(--color-on-accent);
+  --signal-amber: var(--color-signal-amber);
+  --signal-cobalt: var(--color-signal-cobalt);
   --grid-line: rgba(13, 19, 32, 0.055);
   --surface-overlay: rgba(245, 247, 251, 0.9);
-  --focus-ring: #b91c1c;
+  --focus-ring: var(--color-accent);
   --status-active-bg: rgba(22, 101, 52, 0.1);
-  --status-active-fg: #14532d;
+  --status-active-fg: var(--color-status-active-fg);
   --status-preview-bg: rgba(180, 83, 9, 0.1);
-  --status-preview-fg: #78350f;
+  --status-preview-fg: var(--color-status-preview-fg);
   --status-planned-bg: rgba(71, 85, 105, 0.1);
-  --status-planned-fg: #334155;
+  --status-planned-fg: var(--color-status-planned-fg);
   color-scheme: light;
 }
