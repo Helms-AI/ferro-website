@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Ferro: a language, and seventeen tools around it</title>
+    <meta name="application-name" content="Ferro" />
+    <meta name="description" content="Ferro is a small compiled language, with the parts, apps and agent tools built around it. Say what you want to do, and find the right one." />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="bar">
+      <a class="name" href="#main"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M10 6H57L51 20H25V58H10Z"/><path fill="var(--color-accent)" d="M28 27H49L43 41H28Z"/></svg><span>Ferro</span></a>
+      <nav aria-label="Page"><a href="#apps">Apps</a><a href="docs/which-computer/">Which computer</a><a href="docs/start/">Docs</a></nav>
+    </header>
+    <main id="main">
+      <section class="wall" aria-labelledby="title">
+        <canvas id="wall" aria-hidden="true"></canvas>
+        <div class="words">
+          <h1 id="title">What do you want to do?</h1>
+          <fieldset><legend class="hidden">I want to</legend><label><input type="radio" name="want" value="all" checked /><span>Look around</span></label><label><input type="radio" name="want" value="write" /><span>Write a program</span></label><label><input type="radio" name="want" value="agent" /><span>Help my agent</span></label><label><input type="radio" name="want" value="mac" /><span>Use a Mac app</span></label><label><input type="radio" name="want" value="ai" /><span>Add agents to my app</span></label></fieldset>
+          <p class="hidden" role="status"></p>
+        </div>
+        <ul>
+          <li data-for="write"><a href="docs/ferro/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M10 6H57L51 20H25V58H10Z"/><path fill="var(--hot)" d="M28 27H49L43 41H28Z"/></svg></span><strong>Ferro</strong></a></li>
+          <li data-for="write ai"><a href="docs/ferro-plugger/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H52L46 19H20V45H46L52 58H6Z"/><path fill="var(--hot)" d="M24 23H61L54 41H24Z"/></svg></span><strong>Ferro Plugger</strong></a></li>
+          <li data-for="write"><a href="docs/ferro-ui/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H21V43H43V34H58V58H6Z"/><path fill="var(--hot)" d="M43 6H58V28H37Z"/></svg></span><strong>Ferro UI</strong></a></li>
+          <li data-for="write"><a href="docs/ferro-theme/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H58L52 22H6Z"/><path fill="var(--hot)" d="M22 27H43L37 58H22Z"/></svg></span><strong>Ferro Theme</strong></a></li>
+          <li data-for="write"><a href="docs/ferro-charts/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H18V46H26V28H38V46H58L53 58H6Z"/><path fill="var(--hot)" d="M46 8H58V38H46Z"/></svg></span><strong>Ferro Charts</strong></a></li>
+          <li data-for="write"><a href="docs/ferro-js/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H58V22H44L38 16H26L20 22H6Z"/><path fill="var(--mark)" d="M6 42H20L26 48H38L44 42H58V58H6Z"/><path fill="var(--hot)" d="M6 26H54L60 32L54 38H6Z"/></svg></span><strong>Ferro JS</strong></a></li>
+          <li data-for="write mac"><a href="docs/ferro-tui/"><span class="mark"><svg aria-hidden="true" xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><path fill='var(--mark)' d='M6 6H24L44 29L21 58H3L26 30Z'/><path fill='var(--hot)' d='M39 46H62L57 58H34Z'/></svg></span><strong>Ferro TUI</strong></a></li>
+          <li data-for="agent"><a href="docs/ferro-desktop/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 8H58V56H42L37 45H47V19H17V45H21V56H6Z"/><path fill="var(--hot)" d="M24 26L44 36L35.5 39.5L41 52L33.5 55L28 42.5L24 48Z"/></svg></span><strong>FerroDesktop</strong></a></li>
+          <li data-for="agent mac"><a href="docs/ferro-capture/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H28L23 17H17V23L6 28ZM58 6V28L47 23V17H41L36 6ZM58 58H36L41 47H47V41L58 36ZM6 58V36L17 41V47H23L28 58Z"/><path fill="var(--hot)" d="M24 24H43L40 40H24Z"/></svg></span><strong>FerroCapture</strong></a></li>
+          <li data-for="agent mac"><a href="docs/ferro-disk/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M30.5 6.05A26 26 0 1 0 57.95 33.5H42.9A11 11 0 1 1 30.5 21.1Z"/><path fill="var(--hot)" d="M33.5 6.05A26 26 0 0 1 57.95 30.5H42.9A11 11 0 0 0 33.5 21.1Z"/></svg></span><strong>FerroDisk</strong></a></li>
+          <li data-for="agent mac"><a href="docs/ferro-memories/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H46L42 16H6ZM6 34H46L42 44H6ZM6 48H46L42 58H6Z"/><path fill="var(--hot)" d="M18 20H58L54 30H18Z"/></svg></span><strong>FerroMemories</strong></a></li>
+          <li data-for="agent mac"><a href="docs/ferro-designer/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M22 6H30C47 6 58 17 58 32S47 58 30 58H22V44H30C38 44 43 39 43 32S38 20 30 20H22Z"/><path fill="var(--hot)" d="M6 6H17V58H6Z"/></svg></span><strong>Ferro Designer</strong></a></li>
+          <li data-for="agent"><a href="docs/ferro-marketplace/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H28V28H6ZM6 36H28V58H6ZM36 36H58V58H36Z"/><path fill="var(--hot)" d="M40 2H62V24H40Z"/></svg></span><strong>Ferro Marketplace</strong></a></li>
+          <li data-for="ai"><a href="docs/ferro-acp/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H42V20H20V44H42V58H6Z"/><path fill="var(--hot)" d="M26 26H62L57 38H26Z"/></svg></span><strong>Ferro ACP</strong></a></li>
+          <li data-for="ai"><a href="docs/ferro-harness-detection/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H58V18H42L38 28H26L22 18H6Z"/><path fill="var(--hot)" d="M25 34H39L54 58H10Z"/></svg></span><strong>Ferro Harness Detection</strong></a></li>
+          <li data-for="ai"><a href="docs/ferro-web/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" fill-rule="evenodd" d="M6 6H58V58H6ZM21 11L14 32L21 38L15 55H49L43 38L50 32L43 11Z"/><path fill="var(--hot)" d="M25 16H39L44 30L37 36L42 50H22L27 36L20 30Z"/></svg></span><strong>Ferro Web</strong></a></li>
+          <li data-for="write"><a href="docs/ferro-workflows/"><span class="mark"><svg aria-hidden="true" viewBox="0 0 64 64"><path fill="var(--mark)" d="M6 6H58V26H44V20H20V58H6ZM44 50H58V58H44Z"/><path fill="var(--hot)" d="M26 31H64V45H26Z"/></svg></span><strong>Ferro Workflows</strong></a></li>
+        </ul>
+      </section>
+
+      <section class="made" data-theme="light" aria-labelledby="made-title">
+        <div class="columns">
+          <h2 id="made-title">One language, all the way down</h2>
+          <p>Ferro is a small compiled language. Its compiler is written in Ferro, and builds itself in under two seconds.</p>
+          <p>Charts, screens, themes and scripts are Ferro packages. Add the ones that your program needs. <a href="docs/write-a-program/">Write a program</a></p>
+        </div>
+        <img src="/images/blocks.avif" width="1664" height="936" alt="Three identical steel blocks in a row. The groove in the last one glows red." loading="lazy" />
+      </section>
+
+      <section class="apps" id="apps" aria-labelledby="apps-title">
+        <h2 id="apps-title">Five to start with</h2>
+        <div class="mosaic">
+          <a class="wide" href="docs/ferro-capture/"><img src="/images/capture.avif" width="1664" height="936" alt="A red-hot gear held between four steel corners." loading="lazy" /><span><strong>FerroCapture</strong>Takes, hides and compares pictures of your screen.</span></a>
+          <a class="tall" href="docs/ferro-disk/"><img src="/images/disk.avif" width="1664" height="936" alt="A steel disc with one slice pulled out." loading="lazy" /><span><strong>FerroDisk</strong>Shows what fills your disk, and cleans up with care.</span></a>
+          <a class="small" href="docs/ferro-tui/"><img src="/images/tui.avif" width="1664" height="936" alt="A row of steel keys. One is pressed and glows red." loading="lazy" /><span><strong>Ferro TUI</strong>Your project, its tools and your agents in one terminal.</span></a>
+          <a class="small" href="docs/ferro-memories/"><img src="/images/memories.avif" width="1664" height="936" alt="A threaded steel cylinder with one glowing ring." loading="lazy" /><span><strong>FerroMemories</strong>One memory for all your coding agents.</span></a>
+          <a class="full" href="docs/ferro-desktop/"><img src="/images/desktop.avif" width="1664" height="936" alt="One key in a field of dark keys is pressed, with red light around it." loading="lazy" /><span><strong>FerroDesktop</strong>Lets an agent see and use your apps.</span></a>
+        </div>
+      </section>
+
+      <section class="honest" aria-labelledby="honest-title">
+        <h2 id="honest-title">It is young, and it says so.</h2>
+        <div class="pair">
+          <p>Most of it is for Macs with Apple silicon, and most versions still start with 0. <a href="docs/which-computer/">What runs where</a></p>
+          <p>Every part has a page that says what doesn’t work yet. Read that before you build on it. <a href="docs/versions/">All the versions</a></p>
+        </div>
+      </section>
+
+      <section class="end" aria-labelledby="end-title">
+        <picture><source media="(max-width: 820px)" srcset="/images/pour-tall.avif" /><img src="/images/pour.avif" width="1616" height="909" alt="" loading="lazy" /></picture>
+        <div class="words">
+          <h2 id="end-title">Give your agent a memory</h2>
+          <p>A good first step, if you use Claude Code.</p>
+          <div class="code line"><pre tabindex="0"><code>claude plugin marketplace add Helms-AI/ferro-marketplace &amp;&amp; \
+claude plugin install ferro-memories@ferro</code></pre><button type="button" data-copy>Copy</button></div>
+          <nav class="next" aria-label="Documentation">
+            <a href="docs/start/"><strong>Start</strong>With an agent, or without.</a>
+            <a href="docs/choose/"><strong>Choose</strong>One answer for each need.</a>
+            <a href="docs/privacy/"><strong>Privacy</strong>What leaves your computer.</a>
+            <a href="docs/help/"><strong>Help</strong>When something doesn’t work.</a>
+          </nav>
+        </div>
+      </section>
+    </main>
+    <footer><p>Ferro is made by Helms AI.</p><p><a href="https://github.com/Helms-AI">Source</a><a href="docs/licences/">Licences</a><a href="docs/versions/">Versions</a></p></footer>
+  </body>
+</html>

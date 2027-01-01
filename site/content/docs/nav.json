@@ -1,0 +1,61 @@
+[
+  {
+    "title": "Start",
+    "pages": [
+      "start",
+      "choose",
+      "which-computer"
+    ]
+  },
+  {
+    "title": "Put to work",
+    "pages": [
+      "write-a-program",
+      "help-your-agent",
+      "use-an-app",
+      "agents-in-your-app"
+    ]
+  },
+  {
+    "title": "The language and its parts",
+    "pages": [
+      "ferro",
+      "ferro-plugger",
+      "ferro-ui",
+      "ferro-theme",
+      "ferro-charts",
+      "ferro-js",
+      "ferro-workflows"
+    ]
+  },
+  {
+    "title": "Apps",
+    "pages": [
+      "ferro-tui",
+      "ferro-capture",
+      "ferro-disk",
+      "ferro-memories",
+      "ferro-designer"
+    ]
+  },
+  {
+    "title": "For agents",
+    "pages": [
+      "ferro-desktop",
+      "ferro-marketplace",
+      "ferro-acp",
+      "ferro-harness-detection",
+      "ferro-web"
+    ]
+  },
+  {
+    "title": "Good to know",
+    "pages": [
+      "versions",
+      "privacy",
+      "update-and-remove",
+      "licences",
+      "help"
+    ]
+  }
+]
