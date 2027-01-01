@@ -1,7 +1,7 @@
 import * as THREE from 'three/webgpu';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { wanted } from './choose';
-import { motion, reducedMotion } from './motion';
+import { reducedMotion } from './motion';
 
 /** One scene unit is this many CSS pixels, so a mark can sit exactly where its link is. */
 const UNIT = 100;
@@ -13,6 +13,9 @@ interface Item {
   readonly group: THREE.Group;
   readonly steel: THREE.MeshPhysicalNodeMaterial;
   readonly hot: THREE.MeshStandardNodeMaterial;
+  readonly eyes: THREE.Group;
+  /** When it blinks next, in seconds. */
+  blink: number;
   heat: number;
   lift: number;
   x: number;
@@ -64,7 +67,22 @@ function block(shapes: readonly THREE.Shape[], depth: number, size: number): THR
   return new THREE.ExtrudeGeometry(upright, { depth, bevelEnabled: true, bevelThickness: 1.1, bevelSize: 1.1, bevelOffset: -1.1, bevelSegments: 3, curveSegments: size });
 }
 
-/** Draws every mark as real steel behind its own link. */
+/** Two short lights. They sit on the steel at a place in the 64 × 64 drawing. */
+function eyesAt(place: string | undefined, glow: THREE.Material): THREE.Group {
+  const eyes = new THREE.Group();
+  const [x = 32, y = 13] = (place ?? '').split(' ').map(Number);
+  const slot = new THREE.CapsuleGeometry(1.25, 3.6, 6, 12);
+  for (const side of [-3.3, 3.3]) {
+    const eye = new THREE.Mesh(slot, glow);
+    eye.position.set(side, 0, 0);
+    eye.scale.z = 0.5;
+    eyes.add(eye);
+  }
+  eyes.position.set(x - 32, 32 - y, 14.3);
+  return eyes;
+}
+
+/** Draws every mark as the head of a crew member, behind its own link. */
 export async function startWall(canvas: HTMLCanvasElement): Promise<void> {
   const wall = canvas.parentElement;
   if (!wall) return;
@@ -84,7 +102,7 @@ export async function startWall(canvas: HTMLCanvasElement): Promise<void> {
 
   const plateLines = brushed();
   plateLines.repeat.set(5, 5);
-  const plate = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardNodeMaterial({ color: 0x14161b, roughness: 0.8, metalness: 0.2, roughnessMap: plateLines, bumpMap: plateLines, bumpScale: 0.4, envMapIntensity: 0.22 }));
+  const plate = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardNodeMaterial({ color: 0x0c0e12, roughness: 0.85, metalness: 0.2, roughnessMap: plateLines, bumpMap: plateLines, bumpScale: 0.4, envMapIntensity: 0.22 }));
   plate.position.z = -0.42;
   plate.receiveShadow = true;
   scene.add(plate);
@@ -97,6 +115,7 @@ export async function startWall(canvas: HTMLCanvasElement): Promise<void> {
   const torch = new THREE.PointLight(0xffffff, 0, 5.5, 0);
   scene.add(torch);
 
+  const glow = new THREE.MeshBasicNodeMaterial({ color: new THREE.Color(1, 0.9, 0.72).multiplyScalar(1.5) });
   const loader = new SVGLoader();
   const items: Item[] = [...wall.querySelectorAll<HTMLElement>('li')].flatMap(cell => {
     const place = cell.querySelector<HTMLElement>('.mark');
@@ -112,8 +131,10 @@ export async function startWall(canvas: HTMLCanvasElement): Promise<void> {
       mesh.castShadow = mesh.receiveShadow = true;
       group.add(mesh);
     }
+    const eyes = eyesAt(place.dataset['eyes'], glow);
+    group.add(eyes);
     scene.add(group);
-    return [{ cell, place, group, steel, hot, heat: 0, lift: 0, x: Number.NaN, y: 0 }];
+    return [{ cell, place, group, steel, hot, eyes, blink: 1 + Math.random() * 6, heat: 0, lift: 0, x: Number.NaN, y: 0 }];
   });
 
   let width = 1, height = 1, last = 0;
@@ -153,29 +174,43 @@ export async function startWall(canvas: HTMLCanvasElement): Promise<void> {
       const scale = box.width / 64 / UNIT * (1 + item.lift * 0.14);
       item.group.scale.setScalar(scale);
       item.group.position.set(x, y, item.lift);
-      item.group.rotation.set(-0.3 - motion.pointerY * 0.1, 0.34 + motion.pointerX * 0.16 + turn, 0);
+      // Each head turns to the pointer, and to the visitor when there is none.
+      const lookX = pointer.on && !still ? Math.max(-1, Math.min(1, (pointer.x - x) / 5)) : 0.3;
+      const lookY = pointer.on && !still ? Math.max(-1, Math.min(1, (pointer.y - y) / 4)) : 0.1;
+      const turned = item.group.rotation;
+      turned.x += (-0.08 - lookY * 0.3 - turned.x) * follow;
+      turned.y += (lookX * 0.55 + turn - turned.y) * follow;
+      if (time > item.blink + 0.14) item.blink = time + 1 + Math.random() * 6;
+      item.eyes.scale.y = !still && time > item.blink ? 0.12 : 1;
     }
     torch.position.set(pointer.x, pointer.y, 1.7);
     torch.intensity += ((pointer.on && !still ? 2.6 : 0) - torch.intensity) * follow;
     renderer.render(scene, camera);
   };
 
-  let due = 4, seen = true;
-  const wake = (): void => { due = 4; };
+  /** They move for a short time after the visitor does something, and then rest. */
+  const LIVELY = 4000;
+  let due = 4, seen = true, until = 0, looping = false;
+  const wake = (): void => { due = 4; until = performance.now() + LIVELY; if (!looping) run(); };
   const run = (): void => {
-    wake();
-    void renderer.setAnimationLoop(document.hidden || !seen ? null : (time: number) => {
-      if (!reducedMotion.matches) draw(time / 1000, false);
-      else if (due > 0) { due--; draw(time / 1000, true); }
-    });
+    due = 4;
+    until = performance.now() + LIVELY;
+    looping = !document.hidden;
+    void renderer.setAnimationLoop(looping ? (time: number) => {
+      // Always finish a few frames: the canvas has more than one buffer, and they must all show the same picture at rest.
+      if (due-- > 0 || (seen && !reducedMotion.matches && time < until)) { draw(time / 1000, reducedMotion.matches); return; }
+      looping = false;
+      void renderer.setAnimationLoop(null);
+    } : null);
   };
   new ResizeObserver(() => { resize(); wake(); }).observe(wall);
   new IntersectionObserver(entries => { seen = entries.some(entry => entry.isIntersecting); run(); }).observe(wall);
   wall.addEventListener('pointermove', event => {
     const frame = canvas.getBoundingClientRect();
     Object.assign(pointer, { x: (event.clientX - frame.left - width / 2) / UNIT, y: (height / 2 - (event.clientY - frame.top)) / UNIT, on: event.pointerType === 'mouse' ? 1 : 0 });
+    wake();
   }, { passive: true });
-  wall.addEventListener('pointerleave', () => { pointer.on = 0; });
+  wall.addEventListener('pointerleave', () => { pointer.on = 0; wake(); });
   for (const kind of ['change', 'focusin', 'focusout', 'pointerover']) wall.addEventListener(kind, wake);
   document.addEventListener('visibilitychange', run);
   reducedMotion.addEventListener('change', run);
