@@ -3,9 +3,9 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
-const version = "v0.4.0";
+const version = "v0.5.0";
 const digests = {
-  "theme.wasm": "7fbfea015bf74a339a12181aeaa3ac652f0c9e166457509d707708a78352c7d7",
+  "theme.wasm": "6b20b335369b7f7365f55ced8547ac6a2da7933b0e8b02bdc334ad6b16fe5fac",
   "theme-v1.schema.json": "f846d79eeba9e37124af8ec8f45de8b8ba967b0afd0c002a85983edbeefd653c",
   "midnight.ferro-theme.json": "6bd1271ba0ad8a235042dc364d2c07320c3e1fa8e03a26e63376bd054d6f02c2"
 } as const;

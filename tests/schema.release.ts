@@ -3,7 +3,7 @@ import { strict as assert } from "node:assert";
 import { test } from "node:test";
 import { themeEngine } from "../src/theme/engine.ts";
 import { themeRegistry } from "../src/theme/registry.ts";
-import { parsePackage } from "../src/theme/schema.ts";
+import { InvalidTheme, parsePackage, type Variant } from "../src/theme/schema.ts";
 import { releaseAsset } from "../tools/theme-release.ts";
 import { entry, dark, light, theme } from "./fixtures.ts";
 
@@ -40,6 +40,28 @@ test("a verified release with inherited secondary colors is resolved through the
   assert.equal(result.variants[1]?.preview?.bg_canvas, "#f8fafc");
   assert.equal(result.variants[2]?.preview?.accent, "#ffd400");
 });
+
+const unreadable: ReadonlyArray<readonly [string, Variant["tokens"]]> = [
+  ["selected terminal text", { terminal_selection_bg: "#f1f5f9" }],
+  ["muted terminal text", { terminal_ansi_muted: "#0b0d12" }],
+  ["chart ticks on the surface", { chart_tick: "#131720" }],
+  ["primary text on elevated panels", {
+    text_primary: "#999999", bg_elevated: "#565656", text_muted: "#ffffff", chart_tooltip_fg: "#ffffff"
+  }],
+  ["muted text on the surface", { text_muted: "#767676", bg_elevated: "#000000" }]
+];
+
+for (const [role, tokens] of unreadable) {
+  test(`the engine rejects unreadable ${role} even outside the first variant`, async () => {
+    const engine = themeEngine(releaseAsset("theme.wasm"));
+    const invalid = { mode: "dark", base: "ferro", tokens } as const;
+    const valid = { mode: "light", base: "paper", tokens: {} } as const;
+    for (const variants of [[invalid], [valid, invalid]]) {
+      const bytes = new TextEncoder().encode(JSON.stringify({ ...theme, variants }));
+      await assert.rejects(engine(bytes), InvalidTheme);
+    }
+  });
+}
 
 test("the released engine accepts all seven built-in recipes without token overrides", async () => {
   const engine = themeEngine(releaseAsset("theme.wasm"));

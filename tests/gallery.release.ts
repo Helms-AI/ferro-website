@@ -96,11 +96,13 @@ test("standalone root, filtered selection, empty base recipe, released Midnight 
   assert.equal(await page.evaluate(() => navigator.clipboard.readText()), page.url());
   await page.reload();
   await download.waitFor();
-  for (file of [midnight.replace('"tokens": {}', '"tokens": {"text_primary":"#000000"}'),
+  for (file of [midnight.replace('"radius_sm": 6', '"radius_sm": 6, "terminal_selection_bg":"#f1f5f9"'),
+    midnight.replace('"tokens": {}', '"tokens": {"text_primary":"#000000"}'),
     midnight.replace('"name":', '"name":"duplicate","name":')]) {
     await page.reload();
-    await main.getByText(/couldn.t verify/i).waitFor();
+    await main.getByRole("alert").or(download).waitFor();
     assert.equal(await download.count(), 0);
+    assert.match(await main.getByRole("alert").innerText(), /couldn.t verify/i);
   }
   assert.deepEqual(errors, []);
 });
