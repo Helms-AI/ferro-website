@@ -29,12 +29,54 @@ gh release download v0.2.0 -R Helms-AI/ferro-theme-registry \
     official-assets-v0.2.0.tar.gz | shasum -a 256 -c -
   tar -xzf official-assets-v0.2.0.tar.gz -C site v1 _headers
 )
+```
+
+### Delivery on themes.ferro-framework.dev
+
+For the `ferro-theme-catalog` Worker, append these rules once to the staged `_headers` after extracting the v1 rules. Keep the leading blank line. On this domain, `no-transform` prevents Cloudflare from injecting an analytics script that the gallery’s Content Security Policy blocks. Leave the release archive, gallery files and their hashes unchanged.
+
+```sh
+cat >> "$stage/site/_headers" <<'HEADERS'
+
+/
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+
+/index.html
+  Cache-Control: public, no-transform, max-age=0, must-revalidate
+HEADERS
+
 ./node_modules/.bin/vite preview --host 127.0.0.1 --outDir "$stage/site"
 ```
 
 Open the printed loopback URL and check all eight themes, including `/#/themes/ferro/midnight`. Serve only `$stage/site/` at the origin root. Keep `index.html`, `assets/`, `v1/` and `_headers` side by side. The static host should honor `_headers` for catalog revalidation and immutable versioned packages. Vite preview checks the files locally without applying those hosting rules.
 
 Serve `/v1/catalog.json` and `/v1/themes/{author}/{slug}/{version}/theme.ferro-theme.json` directly as same-origin static files before any HTML fallback. Preserve the original bytes. The client rejects redirects and omits credentials. The public site needs no private backend, community submission endpoint, authentication or secrets.
+
+### Smoke check the custom domain
+
+Stop the local preview and use the same shell and staging directory. Request both HTML paths with a browser’s `Accept` header. Allow the canonical redirect from `/index.html` to `/`. Both decoded responses must match the staged HTML byte for byte. Check the SHA-256 digests of the scripts, styles, catalog and eight packages. Keep the digest file and downloaded copies outside the public directory.
+
+```sh
+origin=https://themes.ferro-framework.dev
+check="$(mktemp -d "$stage/check.XXXXXX")"
+for html_path in / /index.html; do
+  curl -fsSL --max-redirs 1 --compressed -H 'Accept: text/html' \
+    "$origin$html_path" -o "$check/index.html"
+  cmp "$stage/site/index.html" "$check/index.html"
+done
+(
+  cd "$stage/site"
+  shasum -a 256 index.html assets/* v1/catalog.json v1/themes/*/*/*/*.ferro-theme.json > "$check/SHA256SUMS"
+  for file in assets/* v1/catalog.json v1/themes/*/*/*/*.ferro-theme.json; do
+    mkdir -p "$check/$(dirname "$file")"
+    curl -fsS --compressed "$origin/$file" -o "$check/$file"
+  done
+  cd "$check"
+  shasum -a 256 -c SHA256SUMS
+)
+```
+
+In a fresh browser session, disable caching in the Network panel, reload the gallery and open Midnight. Verify `no-transform` on the HTML response, only same-origin GET requests and no CSP errors in the console. Check that the Worker serves static assets only and has no POST handler. On an isolated staging copy with the same routing, an empty `POST /v1/submissions` should return 404 or 405.
 
 ## Website integration
 
