@@ -9,7 +9,9 @@
     "preview": "vite preview --port 4173 --host 127.0.0.1",
     "typecheck": "tsc --noEmit",
     "test": "node --test tests/*.test.ts",
-    "test:browser": "npm run build && node --test tests/*.browser.ts"
+    "test:browser": "npm run build && node --test tests/*.browser.ts",
+    "build:gallery": "npm run typecheck && vite build --config vite.gallery.config.ts",
+    "test:gallery": "npm run build:gallery && node --test tests/*.release.ts"
   },
   "dependencies": {
     "lucide-react": "^0.469.0",

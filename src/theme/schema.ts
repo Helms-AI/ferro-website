@@ -34,6 +34,7 @@ export interface Variant {
   readonly mode: Mode;
   readonly base: typeof bases[Mode][number];
   readonly tokens: Readonly<Tokens>;
+  readonly preview?: Palette;
 }
 
 export interface Listing {
@@ -85,6 +86,13 @@ function mode(value: unknown): value is Mode {
   return typeof value === "string" && Object.hasOwn(bases, value);
 }
 
+export function parsePalette(value: unknown): Palette {
+  check(fields(value, roles));
+  const { bg_canvas, bg_surface, text_primary, accent } = value;
+  check(color(bg_canvas) && color(bg_surface) && color(text_primary) && color(accent));
+  return { bg_canvas, bg_surface, text_primary, accent };
+}
+
 export function parseListing(value: unknown): Listing {
   check(fields(value, ["id", "name", "author", "publisher", "description", "license", "version",
     "modes", "sha256", "size", "path", "preview"]));
@@ -92,8 +100,9 @@ export function parseListing(value: unknown): Listing {
   check(typeof author === "string" && /^[a-z0-9-]+$/.test(author));
   check(typeof id === "string" && id.startsWith(author + "."));
   const slug = id.slice(author.length + 1);
-  check(/^[a-z0-9-]{1,64}$/.test(slug));
-  check(plain(name) && name.trim() && Array.from(name).length <= 80 && plain(description));
+  check(slug.length <= 64 && /^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug));
+  check(plain(name) && name.length > 0 && !name.startsWith(" ") && !name.endsWith(" ")
+    && Array.from(name).length <= 80 && plain(description));
   check(oneOf(["official", "verified", "community"], publisher));
   check(oneOf(["CC0-1.0", "MIT", "CC-BY-4.0"], license));
   check(typeof version === "string" && /^(0|[1-9]\d*)(\.(0|[1-9]\d*)){2}$/.test(version));
@@ -102,11 +111,8 @@ export function parseListing(value: unknown): Listing {
     && new Set(modes).size === modes.length);
   check(typeof sha256 === "string" && /^[a-f0-9]{64}$/i.test(sha256));
   check(typeof size === "number" && Number.isInteger(size) && size > 0 && size <= packageLimit);
-  check(fields(preview, roles));
-  const { bg_canvas, bg_surface, text_primary, accent } = preview;
-  check(color(bg_canvas) && color(bg_surface) && color(text_primary) && color(accent));
   return { id, name, author, publisher, description, license, version, modes, sha256, size, path,
-    preview: { bg_canvas, bg_surface, text_primary, accent } };
+    preview: parsePalette(preview) };
 }
 
 export function parseCatalog(value: unknown): readonly Listing[] {
@@ -135,7 +141,8 @@ function resolveTokens(input: unknown): Tokens {
       check(color(value));
       result[key] = value;
     } else if (oneOf(fonts, key)) {
-      check(typeof value === "string" && /^[a-zA-Z0-9 _-]{1,64}$/.test(value) && value.trim());
+      check(typeof value === "string" && /^[a-zA-Z0-9 _-]{1,64}$/.test(value)
+        && /[a-zA-Z]/.test(value) && value.trim() === value);
       result[key] = value;
     } else {
       const max = oneOf(radii, key) ? 24 : oneOf(spacing, key) ? 128 : 5000;

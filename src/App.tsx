@@ -5,7 +5,10 @@ import { SiteFooter } from "./organisms/SiteFooter";
 import { HomePage } from "./pages/HomePage";
 import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { EvaluatePage } from "./pages/EvaluatePage";
-import { ThemesPage } from "./pages/ThemesPage";
+import { ThemesPage, themeIdFromHash } from "./pages/ThemesPage";
+import { themeRegistry } from "./theme/registry";
+
+const registry = themeRegistry(import.meta.env.VITE_FERRO_THEME_REGISTRY_URL);
 
 type ActiveRoute =
   | { readonly kind: "home" }
@@ -16,8 +19,8 @@ type ActiveRoute =
 function parseRouteFromHash(): ActiveRoute {
   const hash = window.location.hash;
   if (hash === "#/themes") return { kind: "themes" };
-  const theme = /^#\/themes\/([a-z0-9-]+)\/([a-z0-9-]{1,64})$/.exec(hash);
-  if (theme) return { kind: "themes", id: `${theme[1]}.${theme[2]}` };
+  const id = themeIdFromHash(hash);
+  if (id) return { kind: "themes", id };
   if (hash === "#/evaluate") {
     return { kind: "evaluate" };
   }
@@ -106,7 +109,7 @@ export function App() {
       />
       <main id="main-content" tabIndex={-1}>
         {route.kind === "themes" ? (
-          <ThemesPage key={route.id ?? "gallery"} id={route.id} />
+          <ThemesPage key={route.id ?? "gallery"} id={route.id} registry={registry} />
         ) : route.kind === "evaluate" ? (
           <EvaluatePage onBackHome={() => navigateHome()} />
         ) : activeProject ? (

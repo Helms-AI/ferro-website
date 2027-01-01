@@ -16,6 +16,26 @@
 .themes-page .btn, .theme-back { min-height: 44px; }
 .theme-intro, .theme-back { margin-bottom: var(--space-6); }
 .theme-intro p { font-size: 1.12rem; margin-top: var(--space-3); }
+.theme-filter, .theme-filter label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+.theme-filter {
+  justify-content: space-between;
+  margin-bottom: var(--space-4);
+}
+.theme-filter select {
+  min-height: 44px;
+  padding-inline: var(--space-3);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font: inherit;
+  cursor: pointer;
+}
 .theme-back, .theme-buttons, .specimen-header, .palette-title, .theme-caption h2 {
   display: flex;
   align-items: center;

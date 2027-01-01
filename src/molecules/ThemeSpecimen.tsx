@@ -68,7 +68,7 @@ export function ThemeSpecimen({ item, variants }: SpecimenProps): ReactElement {
   const variant = variants[index];
   if (!variant) return <p>No preview available.</p>;
   const { tokens } = variant;
-  const colors: Partial<Palette> = index === 0 ? { ...item.preview, ...tokens } : tokens;
+  const colors: Partial<Palette> = variant.preview ?? (index === 0 ? item.preview : tokens);
   const useSiteColors = !readable(colors);
   const radius = tokens.atom_button_radius_px ?? tokens.radius_sm;
   const style: SampleStyle = {

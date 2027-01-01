@@ -1,12 +1,13 @@
 import { useEffect, useState, type ReactElement } from "react";
 import { ArrowLeft, ArrowUpRight, Download, Link2, Palette } from "lucide-react";
 import { ThemeSpecimen, ThemeSwatches, modeNames } from "../molecules/ThemeSpecimen";
-import { InvalidTheme, type Listing } from "../theme/schema";
-import { themeRegistry, type VerifiedTheme } from "../theme/registry";
+import { InvalidTheme, type Listing, type Mode } from "../theme/schema";
+import type { Registry, VerifiedTheme } from "../theme/registry";
 import "../styles/themes.css";
 
 interface ThemesProps {
   readonly id?: string;
+  readonly registry: Registry;
 }
 interface DetailProps {
   readonly item: Listing;
@@ -17,33 +18,57 @@ type View =
   | { kind: "gallery"; items: readonly Listing[] }
   | { kind: "detail"; item: Listing; verified: VerifiedTheme };
 
-const registry = themeRegistry(import.meta.env.VITE_FERRO_THEME_REGISTRY_URL);
 const publishers = { official: "Official", verified: "Verified", community: "Community" };
+
+export function themeIdFromHash(hash: string): string | undefined {
+  const parts = /^#\/themes\/([a-z0-9-]+)\/([a-z0-9-]{1,64})$/.exec(hash);
+  return parts ? `${parts[1]}.${parts[2]}` : undefined;
+}
 
 interface GalleryProps { readonly items: readonly Listing[] }
 
 function Gallery({ items }: GalleryProps): ReactElement {
-  return items.length === 0 ? (
+  const [filter, setFilter] = useState<Mode | "all">("all");
+  const modes = Array.from(new Set(items.flatMap(item => item.modes)));
+  const visible = filter === "all" ? items : items.filter(item => item.modes.includes(filter));
+  if (!items.length) return (
     <div className="theme-message">
       <Palette size={36} strokeWidth={1.5} aria-hidden="true" />
       <h2>No themes yet</h2>
       <p>Approved themes will appear here when authors publish them.</p>
     </div>
-  ) : (
-    <ul className="theme-gallery">
-      {items.map(item => (
-        <li key={item.id}>
-          <a href={`#/themes/${item.id.replace(".", "/")}`}>
-            <ThemeSwatches item={item} />
-            <div className="theme-caption">
-              <h2>{item.name}<ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /></h2>
-              <p>by {item.author}</p>
-              <p className="theme-meta">{item.modes.map(m => modeNames[m]).join(" · ")}</p>
-            </div>
-          </a>
-        </li>
-      ))}
-    </ul>
+  );
+  return (
+    <>
+      {modes.length > 1 && (
+        <div className="theme-filter">
+          <label>Mode
+            <select value={filter} onChange={event => {
+              const value = event.currentTarget.value;
+              setFilter(modes.find(mode => mode === value) ?? "all");
+            }}>
+              <option value="all">All modes</option>
+              {modes.map(mode => <option key={mode} value={mode}>{modeNames[mode]}</option>)}
+            </select>
+          </label>
+          <span role="status">{visible.length} {visible.length === 1 ? "theme" : "themes"}</span>
+        </div>
+      )}
+      <ul className="theme-gallery">
+        {visible.map(item => (
+          <li key={item.id}>
+            <a href={`#/themes/${item.id.replace(".", "/")}`}>
+              <ThemeSwatches item={item} />
+              <div className="theme-caption">
+                <h2>{item.name}<ArrowUpRight size={20} strokeWidth={1.5} aria-hidden="true" /></h2>
+                <p>by {item.author}</p>
+                <p className="theme-meta">{item.modes.map(m => modeNames[m]).join(" · ")}</p>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </>
   );
 }
 
@@ -93,7 +118,7 @@ function Detail({ item, verified }: DetailProps): ReactElement {
   );
 }
 
-export function ThemesPage({ id }: ThemesProps): ReactElement {
+export function ThemesPage({ id, registry }: ThemesProps): ReactElement {
   const [view, setView] = useState<View>({ kind: "loading" });
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
@@ -117,7 +142,7 @@ export function ThemesPage({ id }: ThemesProps): ReactElement {
       if (!signal.aborted) setView({ kind: error instanceof InvalidTheme ? "invalid" : "offline" });
     }).finally(() => window.clearTimeout(timeout));
     return () => { window.clearTimeout(timeout); controller.abort(); };
-  }, [id, attempt]);
+  }, [id, registry, attempt]);
   const title = view.kind === "detail" ? view.item.name : "Themes";
   useEffect(() => {
     const previous = document.title;

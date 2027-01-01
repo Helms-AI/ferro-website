@@ -101,3 +101,17 @@ test("rejects unvalidated download locations and excessive allocations before fe
   await assert.rejects(client.download({ ...entry, size: 262145 }, signal));
   assert.equal(requests, 0);
 });
+
+test("released schema excludes empty slug segments, padded names and invalid family names", async () => {
+  for (const slug of ["-night", "night-", "late--night"]) {
+    const item = { ...entry, id: "ada." + slug, path: entry.path.replace("midnight", slug) };
+    await assert.rejects(fixture({ ...catalog, themes: [item] }).catalog(signal), slug);
+  }
+  for (const name of [" Night", "Night "]) {
+    await assert.rejects(fixture({ ...catalog, themes: [{ ...entry, name }] }).catalog(signal), name);
+  }
+  for (const family of [" Font", "Font ", "42", "_-"]) {
+    const tokens = { font_sans: family };
+    await assert.rejects(verify({ ...theme, variants: [dark, { ...light, tokens }] }), family);
+  }
+});
