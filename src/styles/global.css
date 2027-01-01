@@ -1001,7 +1001,7 @@ html[data-theme="light"] .hero-visual {
 }
 
 @media (max-width: 640px) {
-  .nav-links {
+  .nav-links a:not([href="#/themes"]) {
     display: none;
   }
   .directory-grid {
@@ -1019,4 +1019,15 @@ html[data-theme="light"] .hero-visual {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* The theme gallery remains reachable alongside the header actions on phones. */
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+#main-content:focus { outline: none; }
+@media (max-width: 800px) {
+  .nav-links { gap: var(--space-2); font-size: 13px; }
+  .header-inner { gap: var(--space-2); padding-inline: var(--space-3); }
+}
+@media (pointer: coarse) {
+  .header-actions .btn { min-height: 44px; min-width: 44px; }
 }

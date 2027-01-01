@@ -5,14 +5,19 @@ import { SiteFooter } from "./organisms/SiteFooter";
 import { HomePage } from "./pages/HomePage";
 import { ProjectDetailPage } from "./pages/ProjectDetailPage";
 import { EvaluatePage } from "./pages/EvaluatePage";
+import { ThemesPage } from "./pages/ThemesPage";
 
 type ActiveRoute =
   | { readonly kind: "home" }
   | { readonly kind: "evaluate" }
+  | { readonly kind: "themes"; readonly id?: string }
   | { readonly kind: "project"; readonly slug: string };
 
 function parseRouteFromHash(): ActiveRoute {
   const hash = window.location.hash;
+  if (hash === "#/themes") return { kind: "themes" };
+  const theme = /^#\/themes\/([a-z0-9-]+)\/([a-z0-9-]{1,64})$/.exec(hash);
+  if (theme) return { kind: "themes", id: `${theme[1]}.${theme[2]}` };
   if (hash === "#/evaluate") {
     return { kind: "evaluate" };
   }
@@ -85,7 +90,10 @@ export function App() {
 
   return (
     <>
-      <a className="skip-link" href="#main-content">
+      <a className="skip-link" href="#main-content" onClick={(event) => {
+        event.preventDefault();
+        document.getElementById("main-content")?.focus();
+      }}>
         Skip to content
       </a>
       <SiteHeader
@@ -94,9 +102,12 @@ export function App() {
         onNavigateHome={navigateHome}
         onOpenEvaluate={openEvaluate}
         isEvaluateActive={route.kind === "evaluate"}
+        isThemesActive={route.kind === "themes"}
       />
-      <main id="main-content">
-        {route.kind === "evaluate" ? (
+      <main id="main-content" tabIndex={-1}>
+        {route.kind === "themes" ? (
+          <ThemesPage key={route.id ?? "gallery"} id={route.id} />
+        ) : route.kind === "evaluate" ? (
           <EvaluatePage onBackHome={() => navigateHome()} />
         ) : activeProject ? (
           <ProjectDetailPage
