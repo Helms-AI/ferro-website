@@ -4,13 +4,37 @@ The website includes a gallery at `#/themes`. The optional standalone build also
 
 ## Standalone catalog
 
-With Node 24 and the locked dependencies installed, run `npm run build:gallery`. The static directory is `dist-gallery/`. It contains the entry page, stylesheet and JavaScript bundle. It uses no remote fonts, tracking or other website assets.
+Run `npm run build:gallery` to produce the gallery alone in `dist-gallery/`. It contains the entry page, stylesheet and JavaScript bundle. It uses no remote fonts, tracking or other website assets. The standalone client ignores `VITE_FERRO_THEME_REGISTRY_URL`.
 
-Serve this directory at the origin root. Route same-origin GET requests for `/v1/catalog.json` and `/v1/themes/{author}/{slug}/{version}/theme.ferro-theme.json` to the public registry before any HTML fallback. Return the original bytes directly. Redirects are rejected and credentials are omitted. The standalone client ignores `VITE_FERRO_THEME_REGISTRY_URL`. No catalog snapshot or theme packages ship in the build.
+The build embeds the [Ferro theme v0.5.0 engine](https://github.com/Helms-AI/ferro-theme/releases/tag/v0.5.0). The first build requires GitHub CLI access to the release. The build helper verifies the pinned SHA-256 on every read and caches inputs under `node_modules/.theme-v0.5.0/`. For offline builds, put the verified `theme.wasm` there ahead of time. The schema and Midnight example are only needed for the release tests.
 
-The build embeds the [Ferro theme v0.4.0 engine](https://github.com/Helms-AI/ferro-theme/releases/tag/v0.4.0). The first build requires GitHub CLI access to the release. The build helper verifies the pinned SHA-256 on every read and caches inputs under `node_modules/.theme-v0.4.0/`. For offline builds, put the verified `theme.wasm` there ahead of time. The schema and Midnight example are only needed for the release tests.
+`validated_theme_preview_json` runs all 17 checks on every variant before returning the first palette. A first variant with empty tokens uses the approved catalog preview. Further modes get separate local engine calls to resolve inherited colors against their own bases. An invalid result or engine failure blocks download.
 
-The engine checks all variants in the original file. Its preview export returns the first palette. A first variant with empty tokens uses the approved catalog preview. Further modes get separate local engine calls to resolve inherited colors against their own bases. An invalid result or engine failure blocks download.
+## Assemble the official static site
+
+Use Node 24, npm, GitHub CLI, `shasum` and `tar`. From the repository root, build the gallery and combine it with the [official assets v0.2.0](https://github.com/Helms-AI/ferro-theme-registry/releases/tag/v0.2.0) in a fresh directory. The catalog archive has its own version independent of the engine.
+
+```sh
+set -eu
+npm ci
+npm run build:gallery
+stage="$(mktemp -d)"
+mkdir "$stage/site"
+cp -R dist-gallery/. "$stage/site/"
+gh release download v0.2.0 -R Helms-AI/ferro-theme-registry \
+  -p official-assets-v0.2.0.tar.gz -D "$stage"
+(
+  cd "$stage"
+  printf '%s  %s\n' 6d19f991a84707376eee352a61e0e1c2b1d7462e0b98f77dc5f47ef35f0234c1 \
+    official-assets-v0.2.0.tar.gz | shasum -a 256 -c -
+  tar -xzf official-assets-v0.2.0.tar.gz -C site v1 _headers
+)
+./node_modules/.bin/vite preview --host 127.0.0.1 --outDir "$stage/site"
+```
+
+Open the printed loopback URL and check all eight themes, including `/#/themes/ferro/midnight`. Serve only `$stage/site/` at the origin root. Keep `index.html`, `assets/`, `v1/` and `_headers` side by side. The static host should honor `_headers` for catalog revalidation and immutable versioned packages. Vite preview checks the files locally without applying those hosting rules.
+
+Serve `/v1/catalog.json` and `/v1/themes/{author}/{slug}/{version}/theme.ferro-theme.json` directly as same-origin static files before any HTML fallback. Preserve the original bytes. The client rejects redirects and omits credentials. The public site needs no private backend, community submission endpoint, authentication or secrets.
 
 ## Website integration
 

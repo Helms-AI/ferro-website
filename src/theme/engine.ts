@@ -5,7 +5,7 @@ export type PreviewEngine = (source: Uint8Array<ArrayBuffer>) => Promise<Palette
 const pageSize = 65536;
 const stringSize = 24;
 
-// The v0.4.0 wasm32 bridge takes a result pointer, then a UTF-8 pointer,
+// The wasm32 preview bridge takes a result pointer, then a UTF-8 pointer,
 // length and capacity. Its returned string has an aligned pair of u64s.
 function invoke(module: WebAssembly.Module, source: Uint8Array<ArrayBuffer>): Palette {
   const { memory, validated_theme_preview_json: validate, ferro_wasm_is_trapped: trapped } =
