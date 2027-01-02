@@ -6,6 +6,7 @@ export interface SiteHeaderProps {
   readonly onNavigateHome: (sectionId?: string) => void;
   readonly onOpenEvaluate: () => void;
   readonly isEvaluateActive: boolean;
+  readonly isThemesActive: boolean;
 }
 
 export function SiteHeader({
@@ -13,7 +14,8 @@ export function SiteHeader({
   onToggleTheme,
   onNavigateHome,
   onOpenEvaluate,
-  isEvaluateActive
+  isEvaluateActive,
+  isThemesActive
 }: SiteHeaderProps) {
   return (
     <header className="site-header">
@@ -67,6 +69,7 @@ export function SiteHeader({
           >
             Evaluate
           </a>
+          <a href="#/themes" aria-current={isThemesActive ? "page" : undefined}>Themes</a>
         </nav>
         <div className="header-actions">
           <ThemeSwitch theme={theme} onToggle={onToggleTheme} />

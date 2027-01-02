@@ -424,10 +424,10 @@ export const FERRO_PROJECTS: readonly ProjectSpec[] = [
       "Fail-closed plugger.lock parser with SHA-256 verification and allowlisted link flags",
       "9-stage monomorphized guarded pipeline with audit wire tap and dead letter sink",
       "@ferro/shell@1 abstract factory creating platform-native shells at compile time",
-      "ferro-architect CLI and stdio MCP server for scaffolding and validating plugins"
+      "Works with Ferro Architect, a Mac app that answers architecture questions over MCP"
     ],
     contracts: ["@ferro/shell@1", "plugger.lock v1"],
-    cliExample: "ferro-architect verify --lock plugger.lock --json",
+    cliExample: "architect analyze --root . --json",
     artworkSrc: "/media/artwork/editorial-compiler-runtime.jpg",
     screenshots: [],
     connections: [

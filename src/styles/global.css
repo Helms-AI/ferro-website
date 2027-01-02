@@ -1,193 +1,4 @@
-/* Hallmark v2 · custom ferro-web · matte obsidian industrial craft, 4-strata stack, zero slop */
-/* Critique: crimson reserved solely for primary CTA and active stack path; no card-in-card, no purple gradients. */
-
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html,
-body {
-  margin: 0;
-  padding: 0;
-  overflow-x: clip;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-}
-
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display);
-  margin: 0;
-  letter-spacing: -0.025em;
-  overflow-wrap: break-word;
-  min-width: 0;
-  color: var(--text-primary);
-}
-
-p {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button,
-input {
-  font-family: inherit;
-  font-size: inherit;
-  color: inherit;
-}
-
-code,
-pre,
-.mono {
-  font-family: var(--font-mono);
-  font-variant-numeric: tabular-nums;
-}
-
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: 0;
-  z-index: 600;
-  background: var(--accent);
-  color: var(--on-accent);
-  padding: var(--space-2) var(--space-4);
-}
-.skip-link:focus {
-  left: var(--space-3);
-  top: var(--space-3);
-}
-
-.container {
-  width: 100%;
-  max-width: var(--container-max);
-  margin: 0 auto;
-  padding-inline: var(--space-5);
-}
-
-/* Header */
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 200;
-  background: var(--surface-overlay);
-  backdrop-filter: blur(12px);
-  border-bottom: var(--line-w) solid var(--border-subtle);
-}
-
-.header-inner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-4);
-  height: 58px;
-}
-
-.brand-mark {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 16px;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.brand-mark img {
-  width: 24px;
-  height: 24px;
-  border-radius: var(--radius-xs);
-}
-
-.nav-links {
-  display: flex;
-  align-items: center;
-  gap: var(--space-5);
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.nav-links a:hover,
-.nav-links a[aria-current="page"] {
-  color: var(--text-primary);
-}
-
-.header-actions {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-}
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  min-height: var(--touch-min);
-  padding: 0 var(--space-4);
-  border-radius: var(--radius-sm);
-  border: var(--line-w) solid var(--border-subtle);
-  background: transparent;
-  color: var(--text-primary);
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
-}
-
-.btn:hover {
-  border-color: var(--border-strong);
-  background: var(--bg-elevated);
-}
-
-.btn-primary {
-  background: var(--accent);
-  border-color: var(--accent);
-  color: var(--on-accent);
-}
-
-.btn-primary:hover {
-  background: var(--accent-hover);
-  border-color: var(--accent-hover);
-}
-
-.btn-quiet {
-  min-height: 34px;
-  padding: 0 var(--space-3);
-  font-size: 13px;
-}
-
-.icon-btn {
-  width: 36px;
-  height: 36px;
-  min-height: 36px;
-  padding: 0;
-}
+@import "./base.css";
 
 /* Status tag — distinct from clickable buttons */
 .status-tag {
@@ -1001,7 +812,7 @@ html[data-theme="light"] .hero-visual {
 }
 
 @media (max-width: 640px) {
-  .nav-links {
+  .nav-links a:not([href="#/themes"]) {
     display: none;
   }
   .directory-grid {
@@ -1019,4 +830,11 @@ html[data-theme="light"] .hero-visual {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
   }
+}
+
+/* The theme gallery remains reachable alongside the header actions on phones. */
+.nav-links a { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 800px) {
+  .nav-links { gap: var(--space-2); font-size: 13px; }
+  .header-inner { gap: var(--space-2); padding-inline: var(--space-3); }
 }
