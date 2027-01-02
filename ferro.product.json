@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "profile": "lib",
+  "name": "Ferro Website",
+  "slug": "ferro-website",
+  "version_files": ["VERSION"],
+  "built_files": [
+    { "file": "ferro-website-{version}.tar.gz", "build": ["sh", "ci/site.sh", "site", "{out}"] },
+    { "file": "ferro-theme-gallery-{version}.tar.gz", "build": ["sh", "ci/site.sh", "gallery", "{out}"] }
+  ],
+  "tests": [
+    ["npm", "ci", "--no-audit", "--no-fund"],
+    ["npx", "playwright", "install", "--only-shell", "chromium"],
+    ["npm", "test"],
+    ["npm", "run", "test:browser"],
+    ["npm", "run", "test:gallery"]
+  ]
+}

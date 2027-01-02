@@ -6,9 +6,7 @@ export function SiteFooter() {
           <strong style={{ color: "var(--text-primary)", fontFamily: "var(--font-display)" }}>
             Ferro
           </strong>
-          <span className="footer-meta">
-            Design tokens synced from Ferro Designer (ferro-web v1.1.0, lock 4657eabde46f22ec)
-          </span>
+          <span className="footer-meta">Version {__SITE_VERSION__}</span>
         </div>
         <div className="footer-links">
           <a href="https://github.com/Helms-AI/ferro" target="_blank" rel="noreferrer">

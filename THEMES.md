@@ -6,7 +6,7 @@ The website includes a gallery at `#/themes`. The optional standalone build also
 
 Run `npm run build:gallery` to produce the gallery alone in `dist-gallery/`. It contains the entry page, stylesheet and JavaScript bundle. It uses no remote fonts, tracking or other website assets. The standalone client ignores `VITE_FERRO_THEME_REGISTRY_URL`.
 
-The build embeds the [Ferro theme v0.5.0 engine](https://github.com/Helms-AI/ferro-theme/releases/tag/v0.5.0). The first build requires GitHub CLI access to the release. The build helper verifies the pinned SHA-256 on every read and caches inputs under `node_modules/.theme-v0.5.0/`. For offline builds, put the verified `theme.wasm` there ahead of time. The schema and Midnight example are only needed for the release tests.
+The build embeds the [Ferro theme v0.5.0 engine](https://github.com/Helms-AI/ferro-theme/releases/tag/v0.5.0). The first build downloads it. The build helper verifies the pinned SHA-256 on every read and caches inputs under `node_modules/.theme-v0.5.0/`. For offline builds, put the verified `theme.wasm` there ahead of time. The schema and Midnight example are only needed for the release tests.
 
 `validated_theme_preview_json` runs all 17 checks on every variant before returning the first palette. A first variant with empty tokens uses the approved catalog preview. Further modes get separate local engine calls to resolve inherited colors against their own bases. An invalid result or engine failure blocks download.
 
