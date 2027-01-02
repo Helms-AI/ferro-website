@@ -17,8 +17,8 @@ export function releaseAsset(name: ReleaseAsset): Buffer<ArrayBuffer> {
   const cache = join(process.cwd(), "node_modules", ".theme-" + version);
   const path = join(cache, name);
   const cached = existsSync(path);
-  const bytes = cached ? readFileSync(path) : execFileSync("gh", [
-    "release", "download", version, "-R", "Helms-AI/ferro-theme", "-p", name, "-O", "-"
+  const bytes = cached ? readFileSync(path) : execFileSync("curl", [
+    "-fsSL", "--retry", "3", `https://github.com/Helms-AI/ferro-theme/releases/download/${version}/${name}`
   ]);
   if (createHash("sha256").update(bytes).digest("hex") !== digests[name]) {
     throw new Error(`SHA-256 mismatch for ${name} from ferro-theme ${version}`);
